@@ -1,0 +1,31 @@
+# Change the dates here only
+DATE      = 2026_11_24
+PREV_DATE = 2026_11_23
+# day directory of the FIT_OVER_PARAM files that the live run had loaded
+FIT_DATE  = 2026_11_21
+# GPS start of the replay: 10 h before the first chunk of DATE
+START_GPS = 1479477616
+
+TRIGGERS  = /home/pycbc.live/analysis/test/2026_llpic_o4_replay/full_bandwidth/cit/triggers
+
+universe       = vanilla
+executable     = run_o4_check_v2121.sh
+arguments      = $(DATE) $(PREV_DATE) $(FIT_DATE) $(START_GPS)
+initialdir     = /home/rahul.dhurkunde/lvk_stuff/live-2026-llpic
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = redo_coincs.py, inputs/bank.hdf, inputs/H1L1-PTA_HISTOGRAM_O4.hdf, inputs/fits_$(FIT_DATE), $(TRIGGERS)/$(PREV_DATE), $(TRIGGERS)/$(DATE)
+transfer_output_files   = O4-check-v2121-$(DATE).hdf
+stream_error            = True
+
+request_cpus   = 1
+request_memory = 60GB
+request_disk   = 30GB
+accounting_group      = ligo.dev.o4.cbc.bbh.pycbcoffline
+accounting_group_user = rahul.dhurkunde
+
+output = logs/o4_check_v2121.$(DATE).$(Cluster).out
+error  = logs/o4_check_v2121.$(DATE).$(Cluster).err
+log    = logs/o4_check_v2121.$(DATE).$(Cluster).log
+queue 1
